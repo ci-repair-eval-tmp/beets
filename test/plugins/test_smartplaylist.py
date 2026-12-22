@@ -158,7 +158,8 @@ class SmartPlaylistTest(_common.TestCase):
 
         i = Mock(path=b"/tagada.mp3")
         i.evaluate_template.side_effect = lambda pl, _: pl.replace(
-            b"$title", b"ta:ga:da"
+            b"$title",
+            b"ta:ga:da",
         ).decode()
 
         lib = Mock()
@@ -240,7 +241,6 @@ class SmartPlaylistTest(_common.TestCase):
             + b"#EXTINF:300,fake artist - fake title\n"
             + b"http://beets:8337/files/tagada.mp3\n",
         )
-
 
     def test_playlist_update_uri_template(self):
         spl = SmartPlaylistPlugin()
