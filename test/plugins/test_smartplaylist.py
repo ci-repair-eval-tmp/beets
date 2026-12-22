@@ -240,8 +240,6 @@ class SmartPlaylistTest(_common.TestCase):
             + b"#EXTINF:300,fake artist - fake title\n"
             + b"http://beets:8337/files/tagada.mp3\n",
         )
-
-
     def test_playlist_update_uri_template(self):
         spl = SmartPlaylistPlugin()
 
@@ -263,7 +261,9 @@ class SmartPlaylistTest(_common.TestCase):
         spl._matched_playlists = [pl]
 
         dir = bytestring_path(mkdtemp())
-        config["smartplaylist"]["uri_template"] = "http://beets:8337/item/$id/file"
+        config["smartplaylist"]["uri_template"] = (
+            "http://beets:8337/item/$id/file"
+        )
         config["smartplaylist"]["playlist_dir"] = py3_path(dir)
         try:
             spl.update_playlists(lib)
