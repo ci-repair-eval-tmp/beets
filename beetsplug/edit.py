@@ -23,7 +23,7 @@ from tempfile import NamedTemporaryFile
 
 import yaml
 
-from beets import plugins, ui, util, config
+from beets import config, plugins, ui, util
 from beets.dbcore import types
 from beets.importer import action
 from beets.ui.commands import PromptChoice, _do_query
@@ -241,12 +241,15 @@ class EditPlugin(plugins.BeetsPlugin):
         # take set fields into account
         set_fields = config["import"]["set_fields"]
         if set_fields and not self.has_shown_ui:
-            old_str = "\n\n# note: the following fields will be reset to their current values:\n"
+            old_str = (
+                "\n\n# note: the following fields will be reset to their"
+                " current values:\n"
+            )
             for key in set_fields:
                 old_str += f"# - {key}\n"
             for obj in old_data:
                 # those values will be enforced later anyway
-                obj.update({k:v.get() for k,v in set_fields.items()})
+                obj.update({k: v.get() for k, v in set_fields.items()})
         else:
             old_str = ""
 
