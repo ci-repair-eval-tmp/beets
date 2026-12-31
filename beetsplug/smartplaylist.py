@@ -78,7 +78,8 @@ class SmartPlaylistPlugin(BeetsPlugin):
             dest="uri_template",
             metavar="TPL",
             type="string",
-            help="playlist item URI template with `$id` placeholder, e.g. http://beets:8337/item/$id/file.",
+            help="playlist item URI template with `$id` placeholder, "
+            "e.g. http://beets:8337/item/$id/file.",
         )
         spl_update.parser.add_option(
             "--extm3u",
@@ -95,6 +96,8 @@ class SmartPlaylistPlugin(BeetsPlugin):
         return [spl_update]
 
     def update_cmd(self, lib, opts, args):
+        if opts.uri_template is not None:
+            self.config["uri_template"].set(opts.uri_template)
         self.build_queries()
         if args:
             args = set(ui.decargs(args))
@@ -217,6 +220,7 @@ class SmartPlaylistPlugin(BeetsPlugin):
             )
 
         tpl = self.config["uri_template"].get()
+        prefix = bytestring_path(self.config["prefix"].as_str())
         playlist_dir = self.config["playlist_dir"].as_filename()
         playlist_dir = bytestring_path(playlist_dir)
         relative_to = self.config["relative_to"].get()
@@ -267,7 +271,6 @@ class SmartPlaylistPlugin(BeetsPlugin):
                         print(item)
 
         if not pretend:
-            prefix = bytestring_path(self.config["prefix"].as_str())
             # Write all of the accumulated track lists to files.
             for m3u in m3us:
                 m3u_path = normpath(
