@@ -15,7 +15,7 @@ To enable the ListenBrainz plugin, add the following to your beets configuration
    plugins:
        - listenbrainz
 
-You can then configure the plugin by providing your Listenbrainz token (see intructions `here`_`)and username::
+You can then configure the plugin by providing your ListenBrainz token (see `here`_) and username::
 
     listenbrainz:
         token: TOKEN

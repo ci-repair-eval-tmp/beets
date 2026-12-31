@@ -101,6 +101,7 @@ following to your configuration::
    lastgenre
    lastimport
    limit
+   listenbrainz
    loadext
    lyrics
    mbcollection
@@ -201,6 +202,9 @@ Metadata
 
 :doc:`lastimport <lastimport>`
    Collect play counts from Last.fm.
+
+:doc:`listenbrainz <listenbrainz>`
+   Import history and playlists from ListenBrainz.
 
 :doc:`lyrics <lyrics>`
    Automatically fetch song lyrics.
